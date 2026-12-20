@@ -1,65 +1,113 @@
-document.getElementById("nav-brand").textContent = CONFIG.nomi;
-document.getElementById("footer-brand").textContent = CONFIG.nomi;
-document.getElementById("sposi-nomi").textContent = CONFIG.nomi;
-document.getElementById("sposi-data").textContent = CONFIG.data;
-document.getElementById("sposi-intro").textContent = CONFIG.intro;
-document.getElementById("cerimonia-info").textContent = CONFIG.cerimonia;
-document.getElementById("cerimonia-mappa").href = CONFIG.cerimoniaMaps;
-document.getElementById("ricevimento-info").textContent = CONFIG.ricevimento;
-document.getElementById("ricevimento-mappa").href = CONFIG.ricevimentoMaps;
-document.getElementById("regalo-messaggio").textContent = CONFIG.regaloMsg;
-document.getElementById("regalo-iban").textContent = CONFIG.iban;
-document.getElementById("regalo-intestatario").textContent = CONFIG.intestatario;
+// 1. Popola i contenuti editoriali da config.js
+const setText = (id, value) => {
+  const el = document.getElementById(id);
+  if (el) el.textContent = value || "";
+};
 
-// Parallasse fluida sulla fascia fotografica
-const photoBand = document.querySelector(".photo-band");
-let ticking = false;
-window.addEventListener("scroll", () => {
-  if (!photoBand || ticking) return;
-  ticking = true;
-  requestAnimationFrame(() => {
-    const rect = photoBand.getBoundingClientRect();
-    const offset = Math.max(-60, Math.min(60, rect.top * -0.18));
-    document.documentElement.style.setProperty("--parallax-y", `${offset}px`);
-    ticking = false;
-  });
-}, { passive: true });
+setText("nav-brand", CONFIG.nomi);
+setText("footer-brand", CONFIG.nomi);
+setText("sposi-nomi", CONFIG.nomi);
+setText("sposi-data", CONFIG.data);
+setText("sposi-intro", CONFIG.intro);
+setText("regalo-messaggio", CONFIG.regaloMsg);
+setText("regalo-iban", CONFIG.iban);
+setText("regalo-intestatario", CONFIG.intestatario);
 
-// Observer tema
-const sections = document.querySelectorAll("[data-section-theme]");
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting && document.getElementById("view-rsvp").classList.contains("hidden")) {
-      document.body.setAttribute("data-theme", entry.target.getAttribute("data-section-theme"));
+function popolaDettaglioEvento(prefisso, dati) {
+  if (!dati) return;
+
+  // Compatibilità nel caso in cui un campo sia ancora una stringa
+  if (typeof dati === "string") {
+    setText(`${prefisso}-luogo`, dati);
+    return;
+  }
+
+  setText(`${prefisso}-orario`, dati.orario);
+  setText(`${prefisso}-luogo`, dati.luogo);
+  setText(`${prefisso}-indirizzo`, dati.indirizzo);
+
+  const elMappa = document.getElementById(`${prefisso}-mappa`);
+  if (elMappa) {
+    if (dati.maps) {
+      elMappa.href = dati.maps;
+      elMappa.classList.remove("hidden");
+    } else {
+      elMappa.removeAttribute("href");
+      elMappa.classList.add("hidden");
     }
-  });
-}, { rootMargin: "-35% 0px -35% 0px", threshold: 0.1 });
-sections.forEach((s) => observer.observe(s));
+  }
+}
 
-// Vista RSVP
+popolaDettaglioEvento("cerimonia", CONFIG.cerimonia);
+popolaDettaglioEvento("ricevimento", CONFIG.ricevimento);
+
+// 2. Parallasse fluida sulla fascia fotografica
+const photoBand = document.querySelector(".photo-band");
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let ticking = false;
+
+if (photoBand && !prefersReducedMotion) {
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const rect = photoBand.getBoundingClientRect();
+        const offset = Math.max(-60, Math.min(60, rect.top * -0.18));
+        document.documentElement.style.setProperty("--parallax-y", `${offset}px`);
+        ticking = false;
+      });
+    },
+    { passive: true }
+  );
+}
+
+// 3. Cambio tema allo scroll (solo quando la vista racconto è attiva)
+const sections = document.querySelectorAll("[data-section-theme]");
+const observer = new IntersectionObserver(
+  (entries) => {
+    const rsvpHidden = document.getElementById("view-rsvp")?.classList.contains("hidden");
+    if (!rsvpHidden) return;
+
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        const theme = entry.target.getAttribute("data-section-theme");
+        if (theme) document.body.setAttribute("data-theme", theme);
+      }
+    });
+  },
+  { rootMargin: "-35% 0px -35% 0px", threshold: 0.1 }
+);
+sections.forEach((sec) => observer.observe(sec));
+
+// 4. Vista RSVP dedicata e partecipanti dinamici
 let contatore = 0;
 
 function apriRSVP() {
-  document.getElementById("view-story").classList.add("hidden");
-  document.getElementById("view-rsvp").classList.remove("hidden");
+  document.getElementById("view-story")?.classList.add("hidden");
+  document.getElementById("view-rsvp")?.classList.remove("hidden");
+  document.body.setAttribute("data-theme", "presentazione");
   window.scrollTo({ top: 0, behavior: "smooth" });
   if (contatore === 0) aggiungiPartecipante();
 }
 
 function chiudiRSVP() {
-  document.getElementById("view-rsvp").classList.add("hidden");
-  document.getElementById("view-story").classList.remove("hidden");
+  document.getElementById("view-rsvp")?.classList.add("hidden");
+  document.getElementById("view-story")?.classList.remove("hidden");
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function gestisciPresenza() {
-  const val = document.getElementById("presenza").value;
-  document.getElementById("sezione-partecipanti").classList.toggle("hidden", val === "No");
+  const val = document.getElementById("presenza")?.value;
+  document.getElementById("sezione-partecipanti")?.classList.toggle("hidden", val === "No");
 }
 
 function aggiungiPartecipante() {
   contatore++;
   const container = document.getElementById("lista-partecipanti");
+  if (!container) return;
+
   const div = document.createElement("div");
   div.className = "partecipante-box";
   div.id = "part-" + contatore;
@@ -90,16 +138,20 @@ function rimuoviPartecipante(id) {
   document.getElementById("part-" + id)?.remove();
 }
 
-document.getElementById("rsvpForm").addEventListener("submit", function (e) {
+// 5. Invio a Google Sheets via Apps Script (logica invariata)
+document.getElementById("rsvpForm")?.addEventListener("submit", function (e) {
   e.preventDefault();
   const btn = document.getElementById("btnInvia");
   const status = document.getElementById("status");
+  if (!btn || !status) return;
+
   btn.disabled = true;
   btn.textContent = "Invio in corso...";
   status.classList.add("hidden");
 
   const presenza = document.getElementById("presenza").value;
   const partecipanti = [];
+
   if (presenza === "Sì") {
     document.querySelectorAll(".partecipante-box").forEach((box) => {
       partecipanti.push({
