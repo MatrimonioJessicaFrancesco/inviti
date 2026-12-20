@@ -91,7 +91,7 @@ body {
 .parallax-bg {
   position: absolute;
   inset: -18% 0;
-  background-image: url("assets/hero-fiori.jpg");
+  background-image: url("assets/hero-fiori.png");
   background-size: cover;
   background-position: center;
   transform: translate3d(0, var(--parallax-y), 0);
