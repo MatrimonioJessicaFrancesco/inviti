@@ -8,73 +8,81 @@
 </head>
 <body data-theme="presentazione">
 
-  <section class="band" data-section-theme="presentazione" id="sec-presentazione">
-    <div class="card">
-      <h1 id="sposi-nomi"></h1>
-      <p id="sposi-data"></p>
-      <p id="sposi-intro"></p>
-      <a href="#sec-rsvp" class="btn">Conferma la tua presenza (RSVP)</a>
-    </div>
-  </section>
-
-  <section class="band" data-section-theme="cerimonia" id="sec-cerimonia">
-    <div class="card">
-      <h2>Cerimonia</h2>
-      <p id="cerimonia-info"></p>
-      <a id="cerimonia-mappa" target="_blank" rel="noopener">Apri su Maps</a>
-    </div>
-  </section>
-
-  <section class="band" data-section-theme="ricevimento" id="sec-ricevimento">
-    <div class="card">
-      <h2>Ricevimento</h2>
-      <p id="ricevimento-info"></p>
-      <a id="ricevimento-mappa" target="_blank" rel="noopener">Apri su Maps</a>
-    </div>
-  </section>
-
-  <section class="band" data-section-theme="regalo" id="sec-regalo">
-    <div class="card">
-      <h2>Regalo &amp; Viaggio di Nozze</h2>
-      <p id="regalo-messaggio"></p>
-      <p><strong>IBAN:</strong> <span id="regalo-iban"></span></p>
-      <p><strong>Intestatario:</strong> <span id="regalo-intestatario"></span></p>
-    </div>
-  </section>
-
-<section class="band" data-section-theme="presentazione" id="sec-rsvp">
-  <div class="card">
-    <h2>Conferma Presenza (RSVP)</h2>
-    <form id="rsvpForm">
-      <div class="field">
-        <label>Il tuo Nome e Cognome (Referente dell'invito)</label>
-        <input type="text" id="gruppo" required placeholder="Es. Mario Rossi">
+  <!-- VISTA 1: RACCONTO A 4 SEZIONI (CON CAMBIO TEMA ALLO SCROLL) -->
+  <div id="view-story">
+    <section class="band" data-section-theme="presentazione" id="sec-presentazione">
+      <div class="card">
+        <h1 id="sposi-nomi"></h1>
+        <p id="sposi-data"></p>
+        <p id="sposi-intro"></p>
+        <button type="button" class="btn" onclick="apriRSVP()">Conferma la tua presenza (RSVP)</button>
       </div>
+    </section>
 
-      <div class="field">
-        <label>Sarai presente?</label>
-        <select id="presenza" required onchange="gestisciPresenza()">
-          <option value="Sì">Sì, ci sarò!</option>
-          <option value="No">Purtroppo non potrò partecipare</option>
-        </select>
+    <section class="band" data-section-theme="cerimonia" id="sec-cerimonia">
+      <div class="card">
+        <h2>Cerimonia</h2>
+        <p id="cerimonia-info"></p>
+        <a id="cerimonia-mappa" target="_blank" rel="noopener">Apri su Maps</a>
       </div>
+    </section>
 
-      <div id="sezione-partecipanti">
-        <label style="margin-top: 20px;">Dettagli dei partecipanti (includi te stesso e chi viene con te):</label>
-        <div id="lista-partecipanti"></div>
-        <button type="button" class="btn btn-secondary" onclick="aggiungiPartecipante()">+ Aggiungi partecipante</button>
+    <section class="band" data-section-theme="ricevimento" id="sec-ricevimento">
+      <div class="card">
+        <h2>Ricevimento</h2>
+        <p id="ricevimento-info"></p>
+        <a id="ricevimento-mappa" target="_blank" rel="noopener">Apri su Maps</a>
       </div>
+    </section>
 
-      <div class="field" style="margin-top: 20px;">
-        <label>Note aggiuntive (opzionale)</label>
-        <textarea id="note" rows="3" placeholder="Es. Arriviamo in ritardo, abbiamo bisogno di un seggiolone..."></textarea>
+    <section class="band" data-section-theme="regalo" id="sec-regalo">
+      <div class="card">
+        <h2>Regalo & Viaggio di Nozze</h2>
+        <p id="regalo-messaggio"></p>
+        <p><strong>IBAN:</strong> <span id="regalo-iban"></span></p>
+        <p><strong>Intestatario:</strong> <span id="regalo-intestatario"></span></p>
+        <button type="button" class="btn" onclick="apriRSVP()">Conferma la tua presenza (RSVP)</button>
       </div>
-
-      <button type="submit" class="btn" id="btnInvia">Invia Conferma</button>
-    </form>
-    <div id="status" class="hidden"></div>
+    </section>
   </div>
-</section>
+
+  <!-- VISTA 2: MODULO RSVP DEDICATO -->
+  <div id="view-rsvp" class="hidden">
+    <section class="band" data-section-theme="presentazione">
+      <div class="card">
+        <h2>Conferma Presenza (RSVP)</h2>
+        <form id="rsvpForm">
+          <div class="field">
+            <label>Il tuo Nome e Cognome (Referente dell'invito)</label>
+            <input type="text" id="gruppo" required placeholder="Es. Mario Rossi">
+          </div>
+
+          <div class="field">
+            <label>Sarai presente?</label>
+            <select id="presenza" required onchange="gestisciPresenza()">
+              <option value="Sì">Sì, ci sarò!</option>
+              <option value="No">Purtroppo non potrò partecipare</option>
+            </select>
+          </div>
+
+          <div id="sezione-partecipanti">
+            <label style="margin-top: 20px;">Dettagli dei partecipanti (includi te stesso e chi viene con te):</label>
+            <div id="lista-partecipanti"></div>
+            <button type="button" class="btn btn-secondary" onclick="aggiungiPartecipante()">+ Aggiungi partecipante</button>
+          </div>
+
+          <div class="field" style="margin-top: 20px;">
+            <label>Note aggiuntive (opzionale)</label>
+            <textarea id="note" rows="3" placeholder="Es. Arriviamo in ritardo, abbiamo bisogno di un seggiolone..."></textarea>
+          </div>
+
+          <button type="submit" class="btn" id="btnInvia">Invia Conferma</button>
+          <button type="button" class="btn btn-secondary" style="border-style: solid;" onclick="chiudiRSVP()">← Torna alle sezioni</button>
+        </form>
+        <div id="status" class="hidden"></div>
+      </div>
+    </section>
+  </div>
 
   <script src="config.js"></script>
   <script src="app.js"></script>
