@@ -1,5 +1,5 @@
 const CONFIG = {
-  SCRIPT_URL: "INCOLLA_QUI_IL_TUO_URL_EXEC",
+  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbz4AXk7MMZYi8SVFBm1E91mqYM_q0LWOSHAZX31iyJ7zfbAjuDvST5534qI_AY9YURB/exec",
   nomi: "Marco & Giulia",
   data: "20 Settembre 2027",
   intro: "Siamo felici di condividere con voi questo giorno.",
