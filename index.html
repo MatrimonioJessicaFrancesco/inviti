@@ -3,82 +3,121 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Matrimonio</title>
+  <title>Matrimonio — Invito</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body data-theme="presentazione">
 
-  <!-- VISTA 1: RACCONTO A 4 SEZIONI (CON CAMBIO TEMA ALLO SCROLL) -->
-  <div id="view-story">
+  <!-- Barra superiore discreta -->
+  <header class="topbar">
+    <a href="#sec-presentazione" class="brand" id="nav-brand"></a>
+    <nav class="nav-links" aria-label="Sezioni">
+      <a href="#sec-cerimonia">Cerimonia</a>
+      <a href="#sec-ricevimento">Ricevimento</a>
+      <a href="#sec-regalo">Regalo</a>
+      <button type="button" class="nav-rsvp" onclick="apriRSVP()">RSVP</button>
+    </nav>
+  </header>
+
+  <!-- VISTA 1: RACCONTO A 4 SEZIONI -->
+  <main id="view-story">
     <section class="band" data-section-theme="presentazione" id="sec-presentazione">
       <div class="card">
+        <span class="eyebrow">01 · Presentazione</span>
         <h1 id="sposi-nomi"></h1>
-        <p id="sposi-data"></p>
-        <p id="sposi-intro"></p>
-        <button type="button" class="btn" onclick="apriRSVP()">Conferma la tua presenza (RSVP)</button>
+        <p class="date-line" id="sposi-data"></p>
+        <div class="rule"></div>
+        <p class="lead" id="sposi-intro"></p>
+        <div class="actions">
+          <button type="button" class="btn" onclick="apriRSVP()">Conferma la tua presenza</button>
+          <a href="#sec-cerimonia" class="btn btn-ghost">Scopri il programma</a>
+        </div>
       </div>
     </section>
 
     <section class="band" data-section-theme="cerimonia" id="sec-cerimonia">
       <div class="card">
-        <h2>Cerimonia</h2>
-        <p id="cerimonia-info"></p>
-        <a id="cerimonia-mappa" target="_blank" rel="noopener">Apri su Maps</a>
+        <span class="eyebrow">02 · Cerimonia</span>
+        <h2>Il rito</h2>
+        <p class="lead" id="cerimonia-info"></p>
+        <div class="actions">
+          <a id="cerimonia-mappa" class="btn btn-ghost" target="_blank" rel="noopener">Indicazioni su Maps</a>
+        </div>
       </div>
     </section>
 
     <section class="band" data-section-theme="ricevimento" id="sec-ricevimento">
       <div class="card">
-        <h2>Ricevimento</h2>
-        <p id="ricevimento-info"></p>
-        <a id="ricevimento-mappa" target="_blank" rel="noopener">Apri su Maps</a>
+        <span class="eyebrow">03 · Ricevimento</span>
+        <h2>La festa</h2>
+        <p class="lead" id="ricevimento-info"></p>
+        <div class="actions">
+          <a id="ricevimento-mappa" class="btn btn-ghost" target="_blank" rel="noopener">Indicazioni su Maps</a>
+        </div>
       </div>
     </section>
 
     <section class="band" data-section-theme="regalo" id="sec-regalo">
       <div class="card">
-        <h2>Regalo & Viaggio di Nozze</h2>
-        <p id="regalo-messaggio"></p>
-        <p><strong>IBAN:</strong> <span id="regalo-iban"></span></p>
-        <p><strong>Intestatario:</strong> <span id="regalo-intestatario"></span></p>
-        <button type="button" class="btn" onclick="apriRSVP()">Conferma la tua presenza (RSVP)</button>
+        <span class="eyebrow">04 · Regalo & Viaggio</span>
+        <h2>Lista nozze</h2>
+        <p class="lead" id="regalo-messaggio"></p>
+        <div class="iban-box">
+          <div>
+            <small>Intestatario</small>
+            <strong id="regalo-intestatario"></strong>
+            <small style="margin-top:8px;">IBAN</small>
+            <code id="regalo-iban"></code>
+          </div>
+          <button type="button" class="btn-copy" onclick="copiaIBAN()">Copia IBAN</button>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn" onclick="apriRSVP()">Conferma la tua presenza</button>
+        </div>
       </div>
     </section>
-  </div>
+  </main>
 
   <!-- VISTA 2: MODULO RSVP DEDICATO -->
   <div id="view-rsvp" class="hidden">
     <section class="band" data-section-theme="presentazione">
-      <div class="card">
-        <h2>Conferma Presenza (RSVP)</h2>
+      <div class="card card-rsvp">
+        <span class="eyebrow">RSVP</span>
+        <h2>Conferma presenza</h2>
+        <p class="sub">Compila i dettagli per te e per chi ti accompagna.</p>
+
         <form id="rsvpForm">
           <div class="field">
-            <label>Il tuo Nome e Cognome (Referente dell'invito)</label>
+            <label for="gruppo">Nome e Cognome del referente</label>
             <input type="text" id="gruppo" required placeholder="Es. Mario Rossi">
           </div>
 
           <div class="field">
-            <label>Sarai presente?</label>
+            <label for="presenza">Sarai presente?</label>
             <select id="presenza" required onchange="gestisciPresenza()">
-              <option value="Sì">Sì, ci sarò!</option>
+              <option value="Sì">Sì, ci sarò con gioia</option>
               <option value="No">Purtroppo non potrò partecipare</option>
             </select>
           </div>
 
           <div id="sezione-partecipanti">
-            <label style="margin-top: 20px;">Dettagli dei partecipanti (includi te stesso e chi viene con te):</label>
+            <label class="section-label">Partecipanti</label>
             <div id="lista-partecipanti"></div>
             <button type="button" class="btn btn-secondary" onclick="aggiungiPartecipante()">+ Aggiungi partecipante</button>
           </div>
 
-          <div class="field" style="margin-top: 20px;">
-            <label>Note aggiuntive (opzionale)</label>
-            <textarea id="note" rows="3" placeholder="Es. Arriviamo in ritardo, abbiamo bisogno di un seggiolone..."></textarea>
+          <div class="field" style="margin-top: 22px;">
+            <label for="note">Note aggiuntive (opzionale)</label>
+            <textarea id="note" rows="3" placeholder="Es. Arrivo in serata, seggiolone, richieste particolari..."></textarea>
           </div>
 
-          <button type="submit" class="btn" id="btnInvia">Invia Conferma</button>
-          <button type="button" class="btn btn-secondary" style="border-style: solid;" onclick="chiudiRSVP()">← Torna alle sezioni</button>
+          <button type="submit" class="btn" id="btnInvia">Invia conferma</button>
+          <button type="button" class="btn btn-ghost" onclick="chiudiRSVP()">← Torna all'invito</button>
         </form>
+
         <div id="status" class="hidden"></div>
       </div>
     </section>
