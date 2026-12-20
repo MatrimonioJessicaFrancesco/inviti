@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Matrimonio</title>
+  <title>Matrimonio — Invito</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
@@ -12,13 +12,13 @@
 <body data-theme="presentazione">
 
   <header class="site-header">
-    <a href="#sec-presentazione" class="nav-left">Dove e Quando</a>
+    <a href="#sec-cerimonia" class="nav-left">Dove e Quando</a>
     <a href="#sec-presentazione" class="brand" id="nav-brand"></a>
     <button type="button" class="nav-rsvp" onclick="apriRSVP()">RSVP</button>
   </header>
 
   <main id="view-story">
-    <!-- Fascia 1: Pesca chiaro -->
+    <!-- Fascia 1: Apertura -->
     <section class="sq-band sq-peach" data-section-theme="presentazione" id="sec-presentazione">
       <div class="sq-inner center">
         <p class="date-kicker" id="sposi-data"></p>
@@ -27,35 +27,35 @@
       </div>
     </section>
 
-    <!-- Fascia 2: Foto con parallasse leggera -->
+    <!-- Fascia 2: Foto con parallasse -->
     <section class="photo-band" aria-label="Dettaglio floreale">
       <div class="parallax-bg" id="hero-photo"></div>
     </section>
 
-    <!-- Fascia 3: Bianco editoriale + 2 colonne -->
+    <!-- Fascia 3: Cerimonia e Ricevimento -->
     <section class="sq-band sq-white" data-section-theme="cerimonia" id="sec-cerimonia">
       <div class="sq-inner">
         <p class="statement center" id="sposi-intro"></p>
-          <div class="two-col">
-            <div>
-              <h3>Cerimonia</h3>
-              <p class="detail-time" id="cerimonia-orario"></p>
-              <p class="detail-place" id="cerimonia-luogo"></p>
-              <p class="detail-address" id="cerimonia-indirizzo"></p>
-              <a id="cerimonia-mappa" class="text-link" target="_blank" rel="noopener">Apri su Maps →</a>
-            </div>
-            <div id="sec-ricevimento" data-section-theme="ricevimento">
-              <h3>Ricevimento</h3>
-              <p class="detail-time" id="ricevimento-orario"></p>
-              <p class="detail-place" id="ricevimento-luogo"></p>
-              <p class="detail-address" id="ricevimento-indirizzo"></p>
-              <a id="ricevimento-mappa" class="text-link" target="_blank" rel="noopener">Apri su Maps →</a>
-            </div>
+        <div class="two-col">
+          <div>
+            <h3>Cerimonia</h3>
+            <p class="detail-time" id="cerimonia-orario"></p>
+            <p class="detail-place" id="cerimonia-luogo"></p>
+            <p class="detail-address" id="cerimonia-indirizzo"></p>
+            <a id="cerimonia-mappa" class="text-link" target="_blank" rel="noopener">Apri su Maps →</a>
           </div>
+          <div id="sec-ricevimento" data-section-theme="ricevimento">
+            <h3>Ricevimento</h3>
+            <p class="detail-time" id="ricevimento-orario"></p>
+            <p class="detail-place" id="ricevimento-luogo"></p>
+            <p class="detail-address" id="ricevimento-indirizzo"></p>
+            <a id="ricevimento-mappa" class="text-link" target="_blank" rel="noopener">Apri su Maps →</a>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Fascia 4: Regalo + CTA RSVP -->
+    <!-- Fascia 4: Lista nozze e CTA -->
     <section class="sq-band sq-peach" data-section-theme="regalo" id="sec-regalo">
       <div class="sq-inner center">
         <h2 class="section-heading">Lista di nozze</h2>
@@ -73,7 +73,7 @@
     </footer>
   </main>
 
-  <!-- Vista 2: RSVP dedicata (logica Google Sheets invariata) -->
+  <!-- Vista 2: RSVP dedicata -->
   <div id="view-rsvp" class="hidden">
     <section class="sq-band sq-peach" data-section-theme="presentazione">
       <div class="rsvp-card">
