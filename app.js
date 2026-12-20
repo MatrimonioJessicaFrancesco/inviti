@@ -1,4 +1,5 @@
-// 1. Popola i testi della presentazione da config.js
+// 1. Popola i testi da config.js
+document.getElementById("nav-brand").textContent = CONFIG.nomi;
 document.getElementById("sposi-nomi").textContent = CONFIG.nomi;
 document.getElementById("sposi-data").textContent = CONFIG.data;
 document.getElementById("sposi-intro").textContent = CONFIG.intro;
@@ -10,14 +11,13 @@ document.getElementById("regalo-messaggio").textContent = CONFIG.regaloMsg;
 document.getElementById("regalo-iban").textContent = CONFIG.iban;
 document.getElementById("regalo-intestatario").textContent = CONFIG.intestatario;
 
-// 2. Cambio tema automatico allo scroll
+// 2. Cambio tema allo scroll
 const sections = document.querySelectorAll("[data-section-theme]");
 const observer = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        const theme = entry.target.getAttribute("data-section-theme");
-        document.body.setAttribute("data-theme", theme);
+      if (entry.isIntersecting && !document.getElementById("view-rsvp").classList.contains("hidden") === false) {
+        document.body.setAttribute("data-theme", entry.target.getAttribute("data-section-theme"));
       }
     });
   },
@@ -25,7 +25,12 @@ const observer = new IntersectionObserver(
 );
 sections.forEach((sec) => observer.observe(sec));
 
-// 3. Logica apertura/chiusura vista RSVP e partecipanti dinamici
+// 3. Copia IBAN
+function copiaIBAN() {
+  navigator.clipboard?.writeText(CONFIG.iban);
+}
+
+// 4. Vista RSVP dedicata
 let contatore = 0;
 
 function apriRSVP() {
@@ -33,9 +38,7 @@ function apriRSVP() {
   document.getElementById("view-rsvp").classList.remove("hidden");
   document.body.setAttribute("data-theme", "presentazione");
   window.scrollTo({ top: 0, behavior: "smooth" });
-  if (contatore === 0) {
-    aggiungiPartecipante();
-  }
+  if (contatore === 0) aggiungiPartecipante();
 }
 
 function chiudiRSVP() {
@@ -79,11 +82,10 @@ function aggiungiPartecipante() {
 }
 
 function rimuoviPartecipante(id) {
-  const el = document.getElementById("part-" + id);
-  if (el) el.remove();
+  document.getElementById("part-" + id)?.remove();
 }
 
-// 4. Invio dei dati al foglio Google tramite CONFIG.SCRIPT_URL
+// 5. Invio a Google Sheets via Apps Script
 document.getElementById("rsvpForm").addEventListener("submit", function (e) {
   e.preventDefault();
   const btn = document.getElementById("btnInvia");
@@ -107,8 +109,8 @@ document.getElementById("rsvpForm").addEventListener("submit", function (e) {
 
   const payload = {
     gruppo: document.getElementById("gruppo").value,
-    presenza: presenza,
-    partecipanti: partecipanti,
+    presenza,
+    partecipanti,
     note: document.getElementById("note").value
   };
 
@@ -121,7 +123,6 @@ document.getElementById("rsvpForm").addEventListener("submit", function (e) {
     .then(() => {
       status.textContent = "Grazie! La tua risposta è stata registrata correttamente.";
       status.className = "success";
-      status.classList.remove("hidden");
       document.getElementById("rsvpForm").reset();
       document.getElementById("lista-partecipanti").innerHTML = "";
       contatore = 0;
@@ -131,10 +132,9 @@ document.getElementById("rsvpForm").addEventListener("submit", function (e) {
     .catch(() => {
       status.textContent = "Si è verificato un errore durante l'invio. Riprova.";
       status.className = "error";
-      status.classList.remove("hidden");
     })
     .finally(() => {
       btn.disabled = false;
-      btn.textContent = "Invia Conferma";
+      btn.textContent = "Invia conferma";
     });
 });
