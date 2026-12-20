@@ -16,7 +16,6 @@ setText("regalo-intestatario", CONFIG.intestatario);
 function popolaDettaglioEvento(prefisso, dati) {
   if (!dati) return;
 
-  // Compatibilità nel caso in cui un campo sia ancora una stringa
   if (typeof dati === "string") {
     setText(`${prefisso}-luogo`, dati);
     return;
