@@ -3,121 +3,105 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Matrimonio — Invito</title>
+  <title>Matrimonio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body data-theme="presentazione">
 
-  <!-- Barra superiore discreta -->
-  <header class="topbar">
+  <header class="site-header">
+    <a href="#sec-presentazione" class="nav-left">Dove e Quando</a>
     <a href="#sec-presentazione" class="brand" id="nav-brand"></a>
-    <nav class="nav-links" aria-label="Sezioni">
-      <a href="#sec-cerimonia">Cerimonia</a>
-      <a href="#sec-ricevimento">Ricevimento</a>
-      <a href="#sec-regalo">Regalo</a>
-      <button type="button" class="nav-rsvp" onclick="apriRSVP()">RSVP</button>
-    </nav>
+    <button type="button" class="nav-rsvp" onclick="apriRSVP()">RSVP</button>
   </header>
 
-  <!-- VISTA 1: RACCONTO A 4 SEZIONI -->
   <main id="view-story">
-    <section class="band" data-section-theme="presentazione" id="sec-presentazione">
-      <div class="card">
-        <span class="eyebrow">01 · Presentazione</span>
-        <h1 id="sposi-nomi"></h1>
-        <p class="date-line" id="sposi-data"></p>
-        <div class="rule"></div>
-        <p class="lead" id="sposi-intro"></p>
-        <div class="actions">
-          <button type="button" class="btn" onclick="apriRSVP()">Conferma la tua presenza</button>
-          <a href="#sec-cerimonia" class="btn btn-ghost">Scopri il programma</a>
-        </div>
+    <!-- Fascia 1: Pesca chiaro -->
+    <section class="sq-band sq-peach" data-section-theme="presentazione" id="sec-presentazione">
+      <div class="sq-inner center">
+        <p class="date-kicker" id="sposi-data"></p>
+        <h1 class="hero-title" id="sposi-nomi"></h1>
+        <p class="subtitle">Ci sposiamo!</p>
       </div>
     </section>
 
-    <section class="band" data-section-theme="cerimonia" id="sec-cerimonia">
-      <div class="card">
-        <span class="eyebrow">02 · Cerimonia</span>
-        <h2>Il rito</h2>
-        <p class="lead" id="cerimonia-info"></p>
-        <div class="actions">
-          <a id="cerimonia-mappa" class="btn btn-ghost" target="_blank" rel="noopener">Indicazioni su Maps</a>
-        </div>
-      </div>
+    <!-- Fascia 2: Foto con parallasse leggera -->
+    <section class="photo-band" aria-label="Dettaglio floreale">
+      <div class="parallax-bg" id="hero-photo"></div>
     </section>
 
-    <section class="band" data-section-theme="ricevimento" id="sec-ricevimento">
-      <div class="card">
-        <span class="eyebrow">03 · Ricevimento</span>
-        <h2>La festa</h2>
-        <p class="lead" id="ricevimento-info"></p>
-        <div class="actions">
-          <a id="ricevimento-mappa" class="btn btn-ghost" target="_blank" rel="noopener">Indicazioni su Maps</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="band" data-section-theme="regalo" id="sec-regalo">
-      <div class="card">
-        <span class="eyebrow">04 · Regalo & Viaggio</span>
-        <h2>Lista nozze</h2>
-        <p class="lead" id="regalo-messaggio"></p>
-        <div class="iban-box">
+    <!-- Fascia 3: Bianco editoriale + 2 colonne -->
+    <section class="sq-band sq-white" data-section-theme="cerimonia" id="sec-cerimonia">
+      <div class="sq-inner">
+        <p class="statement center" id="sposi-intro"></p>
+        <div class="two-col">
           <div>
-            <small>Intestatario</small>
-            <strong id="regalo-intestatario"></strong>
-            <small style="margin-top:8px;">IBAN</small>
-            <code id="regalo-iban"></code>
+            <h3>Cerimonia</h3>
+            <p id="cerimonia-info"></p>
+            <a id="cerimonia-mappa" class="text-link" target="_blank" rel="noopener">Apri su Maps →</a>
           </div>
-          <button type="button" class="btn-copy" onclick="copiaIBAN()">Copia IBAN</button>
-        </div>
-        <div class="actions">
-          <button type="button" class="btn" onclick="apriRSVP()">Conferma la tua presenza</button>
+          <div id="sec-ricevimento" data-section-theme="ricevimento">
+            <h3>Ricevimento</h3>
+            <p id="ricevimento-info"></p>
+            <a id="ricevimento-mappa" class="text-link" target="_blank" rel="noopener">Apri su Maps →</a>
+          </div>
         </div>
       </div>
     </section>
+
+    <!-- Fascia 4: Regalo + CTA RSVP -->
+    <section class="sq-band sq-peach" data-section-theme="regalo" id="sec-regalo">
+      <div class="sq-inner center">
+        <h2 class="section-heading">Lista di nozze</h2>
+        <p class="statement" id="regalo-messaggio"></p>
+        <p class="iban-line">
+          <strong id="regalo-intestatario"></strong> · <code id="regalo-iban"></code>
+        </p>
+        <p class="closing-line">Ci auguriamo di trascorrere questo giorno speciale insieme a te.</p>
+        <button type="button" class="btn-sq" onclick="apriRSVP()">RSVP</button>
+      </div>
+    </section>
+
+    <footer class="sq-footer">
+      <span id="footer-brand"></span>
+    </footer>
   </main>
 
-  <!-- VISTA 2: MODULO RSVP DEDICATO -->
+  <!-- Vista 2: RSVP dedicata (logica Google Sheets invariata) -->
   <div id="view-rsvp" class="hidden">
-    <section class="band" data-section-theme="presentazione">
-      <div class="card card-rsvp">
-        <span class="eyebrow">RSVP</span>
-        <h2>Conferma presenza</h2>
-        <p class="sub">Compila i dettagli per te e per chi ti accompagna.</p>
-
+    <section class="sq-band sq-peach" data-section-theme="presentazione">
+      <div class="rsvp-card">
+        <h2 class="section-heading center">Conferma Presenza</h2>
         <form id="rsvpForm">
           <div class="field">
-            <label for="gruppo">Nome e Cognome del referente</label>
+            <label for="gruppo">Nome e Cognome (Referente dell'invito)</label>
             <input type="text" id="gruppo" required placeholder="Es. Mario Rossi">
           </div>
 
           <div class="field">
             <label for="presenza">Sarai presente?</label>
             <select id="presenza" required onchange="gestisciPresenza()">
-              <option value="Sì">Sì, ci sarò con gioia</option>
+              <option value="Sì">Sì, ci sarò!</option>
               <option value="No">Purtroppo non potrò partecipare</option>
             </select>
           </div>
 
           <div id="sezione-partecipanti">
-            <label class="section-label">Partecipanti</label>
+            <label class="section-label">Dettagli dei partecipanti</label>
             <div id="lista-partecipanti"></div>
-            <button type="button" class="btn btn-secondary" onclick="aggiungiPartecipante()">+ Aggiungi partecipante</button>
+            <button type="button" class="btn-sq btn-outline" onclick="aggiungiPartecipante()">+ Aggiungi partecipante</button>
           </div>
 
-          <div class="field" style="margin-top: 22px;">
+          <div class="field" style="margin-top: 20px;">
             <label for="note">Note aggiuntive (opzionale)</label>
-            <textarea id="note" rows="3" placeholder="Es. Arrivo in serata, seggiolone, richieste particolari..."></textarea>
+            <textarea id="note" rows="3" placeholder="Es. Arriviamo in ritardo, abbiamo bisogno di un seggiolone..."></textarea>
           </div>
 
-          <button type="submit" class="btn" id="btnInvia">Invia conferma</button>
-          <button type="button" class="btn btn-ghost" onclick="chiudiRSVP()">← Torna all'invito</button>
+          <button type="submit" class="btn-sq" id="btnInvia">Invia Conferma</button>
+          <button type="button" class="btn-sq btn-outline" onclick="chiudiRSVP()">← Torna all'invito</button>
         </form>
-
         <div id="status" class="hidden"></div>
       </div>
     </section>
