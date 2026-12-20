@@ -1,0 +1,86 @@
+:root {
+  --bg: #faf8f5;
+  --surface: #ffffff;
+  --accent: #5c6b57;
+  --text: #2c2c2c;
+  --pattern: none;
+  --pattern-size: 24px 24px;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background-color: var(--bg);
+  background-image: var(--pattern);
+  background-size: var(--pattern-size);
+  color: var(--text);
+  transition: background-color 0.5s ease, color 0.4s ease;
+}
+
+.band {
+  min-height: 75vh;
+  padding: 64px 20px;
+  display: flex;
+  align-items: center;
+}
+
+.card {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+  border-top: 5px solid var(--accent);
+  transition: border-color 0.4s ease;
+}
+
+/* Tema 1: Presentazione (caldo, carta avorio + micro-trama) */
+body[data-theme="presentazione"] {
+  --bg: #f7f3ec;
+  --accent: #6b5b4b;
+  --pattern: radial-gradient(rgba(107, 91, 75, 0.12) 1px, transparent 1px);
+}
+
+/* Tema 2: Cerimonia (salvia / botanico) */
+body[data-theme="cerimonia"] {
+  --bg: #eef2ec;
+  --accent: #4f634c;
+  --pattern: repeating-linear-gradient(
+    45deg,
+    rgba(79, 99, 76, 0.05) 0,
+    rgba(79, 99, 76, 0.05) 1px,
+    transparent 1px,
+    transparent 18px
+  );
+}
+
+/* Tema 3: Ricevimento (terracotta / tramonto) */
+body[data-theme="ricevimento"] {
+  --bg: #f6ece6;
+  --accent: #9c5a44;
+  --pattern: radial-gradient(rgba(156, 90, 68, 0.11) 1px, transparent 1px);
+}
+
+/* Tema 4: Regalo / Lista Nozze (notte elegante / oro tenue) */
+body[data-theme="regalo"] {
+  --bg: #1f2421;
+  --surface: #29302c;
+  --accent: #c9a96e;
+  --text: #f3efe6;
+  --pattern: linear-gradient(
+    90deg,
+    rgba(201, 169, 110, 0.06) 1px,
+    transparent 1px
+  );
+  --pattern-size: 32px 32px;
+}
+
+body[data-theme="regalo"] input,
+body[data-theme="regalo"] select,
+body[data-theme="regalo"] textarea {
+  background: #1a1f1c;
+  color: #f3efe6;
+  border-color: #46504a;
+}
