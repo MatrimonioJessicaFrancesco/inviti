@@ -1,5 +1,5 @@
-// 1. Popola i testi da config.js
 document.getElementById("nav-brand").textContent = CONFIG.nomi;
+document.getElementById("footer-brand").textContent = CONFIG.nomi;
 document.getElementById("sposi-nomi").textContent = CONFIG.nomi;
 document.getElementById("sposi-data").textContent = CONFIG.data;
 document.getElementById("sposi-intro").textContent = CONFIG.intro;
@@ -11,32 +11,37 @@ document.getElementById("regalo-messaggio").textContent = CONFIG.regaloMsg;
 document.getElementById("regalo-iban").textContent = CONFIG.iban;
 document.getElementById("regalo-intestatario").textContent = CONFIG.intestatario;
 
-// 2. Cambio tema allo scroll
+// Parallasse fluida sulla fascia fotografica
+const photoBand = document.querySelector(".photo-band");
+let ticking = false;
+window.addEventListener("scroll", () => {
+  if (!photoBand || ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    const rect = photoBand.getBoundingClientRect();
+    const offset = Math.max(-60, Math.min(60, rect.top * -0.18));
+    document.documentElement.style.setProperty("--parallax-y", `${offset}px`);
+    ticking = false;
+  });
+}, { passive: true });
+
+// Observer tema
 const sections = document.querySelectorAll("[data-section-theme]");
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting && !document.getElementById("view-rsvp").classList.contains("hidden") === false) {
-        document.body.setAttribute("data-theme", entry.target.getAttribute("data-section-theme"));
-      }
-    });
-  },
-  { rootMargin: "-35% 0px -35% 0px", threshold: 0.1 }
-);
-sections.forEach((sec) => observer.observe(sec));
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting && document.getElementById("view-rsvp").classList.contains("hidden")) {
+      document.body.setAttribute("data-theme", entry.target.getAttribute("data-section-theme"));
+    }
+  });
+}, { rootMargin: "-35% 0px -35% 0px", threshold: 0.1 });
+sections.forEach((s) => observer.observe(s));
 
-// 3. Copia IBAN
-function copiaIBAN() {
-  navigator.clipboard?.writeText(CONFIG.iban);
-}
-
-// 4. Vista RSVP dedicata
+// Vista RSVP
 let contatore = 0;
 
 function apriRSVP() {
   document.getElementById("view-story").classList.add("hidden");
   document.getElementById("view-rsvp").classList.remove("hidden");
-  document.body.setAttribute("data-theme", "presentazione");
   window.scrollTo({ top: 0, behavior: "smooth" });
   if (contatore === 0) aggiungiPartecipante();
 }
@@ -85,7 +90,6 @@ function rimuoviPartecipante(id) {
   document.getElementById("part-" + id)?.remove();
 }
 
-// 5. Invio a Google Sheets via Apps Script
 document.getElementById("rsvpForm").addEventListener("submit", function (e) {
   e.preventDefault();
   const btn = document.getElementById("btnInvia");
@@ -96,7 +100,6 @@ document.getElementById("rsvpForm").addEventListener("submit", function (e) {
 
   const presenza = document.getElementById("presenza").value;
   const partecipanti = [];
-
   if (presenza === "Sì") {
     document.querySelectorAll(".partecipante-box").forEach((box) => {
       partecipanti.push({
@@ -135,6 +138,6 @@ document.getElementById("rsvpForm").addEventListener("submit", function (e) {
     })
     .finally(() => {
       btn.disabled = false;
-      btn.textContent = "Invia conferma";
+      btn.textContent = "Invia Conferma";
     });
 });
