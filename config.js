@@ -18,7 +18,7 @@ const CONFIG = {
     maps: "https://maps.google.com/?q=Villa+delle+Rose+Grottaferrata"
   },
 
-  regaloMsg: "La vostra presenza è il dono più grande. Se desiderate contribuire al nostro viaggio:",
+  regaloMsg: "La vostra presenza è il dono più grande.",
   intestatario: "Jessica Rossi e Francesco Bianchi",
   iban: "IT00X0000000000000000000000"
 };
