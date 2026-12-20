@@ -3,259 +3,54 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Matrimonio - Presentazione e RSVP</title>
-  <style>
-    :root {
-      --bg: #faf8f5;
-      --card: #ffffff;
-      --primary: #5c6b57; /* Verde salvia */
-      --primary-hover: #475343;
-      --text: #2c2c2c;
-      --border: #dcd8d0;
-    }
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      margin: 0;
-      padding: 20px;
-      line-height: 1.6;
-    }
-    .container {
-      max-width: 650px;
-      margin: 0 auto;
-      background: var(--card);
-      padding: 30px;
-      border-radius: 12px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-    }
-    h1, h2 { text-align: center; color: var(--primary); }
-    .subtitle { text-align: center; font-style: italic; margin-bottom: 25px; color: #666; }
-    .btn {
-      display: inline-block;
-      width: 100%;
-      padding: 12px 20px;
-      background-color: var(--primary);
-      color: white;
-      border: none;
-      border-radius: 8px;
-      font-size: 16px;
-      cursor: pointer;
-      text-align: center;
-      box-sizing: border-box;
-      margin-top: 10px;
-    }
-    .btn:hover { background-color: var(--primary-hover); }
-    .btn-secondary {
-      background-color: transparent;
-      color: var(--primary);
-      border: 2px dashed var(--primary);
-    }
-    .btn-secondary:hover { background-color: #f0f3ef; }
-    .btn-remove {
-      background: #e74c3c;
-      color: white;
-      border: none;
-      padding: 4px 10px;
-      border-radius: 4px;
-      cursor: pointer;
-      font-size: 12px;
-      float: right;
-    }
-    .field { margin-bottom: 15px; }
-    label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 14px; }
-    input[type="text"], select, textarea {
-      width: 100%;
-      padding: 10px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      box-sizing: border-box;
-      font-size: 15px;
-    }
-    .partecipante-box {
-      background: #f9faf8;
-      border: 1px solid var(--border);
-      padding: 15px;
-      border-radius: 8px;
-      margin-bottom: 15px;
-    }
-    .hidden { display: none; }
-    #status {
-      margin-top: 15px;
-      padding: 12px;
-      border-radius: 6px;
-      text-align: center;
-      font-weight: bold;
-    }
-    .success { background: #e6f4ea; color: #1e7e34; }
-    .error { background: #fce8e6; color: #c5221f; }
-  </style>
+  <title>Matrimonio</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-theme="presentazione">
 
-<div class="container">
-  <!-- PAGINA 1: PRESENTAZIONE -->
-  <div id="view-home">
-    <h1>Marco & Giulia</h1>
-    <p class="subtitle">Ci sposiamo! • 20 Settembre 2027</p>
-    <p>
-      Siamo felicissimi di condividere con voi questo giorno speciale. 
-      Qui troverete tutte le informazioni per raggiungere la cerimonia e il ricevimento.
-    </p>
-    <p>
-      <strong>Cerimonia:</strong> Ore 15:30 - Chiesa di San Marco<br>
-      <strong>Ricevimento:</strong> Ore 17:30 - Villa degli Ulivi
-    </p>
-    <button class="btn" onclick="mostraRSVP()">Conferma la tua presenza (RSVP)</button>
-  </div>
+  <section class="band" data-section-theme="presentazione" id="sec-presentazione">
+    <div class="card">
+      <h1 id="sposi-nomi"></h1>
+      <p id="sposi-data"></p>
+      <p id="sposi-intro"></p>
+      <a href="#sec-rsvp">Vai alla conferma presenza</a>
+    </div>
+  </section>
 
-  <!-- PAGINA 2: MODULO RSVP -->
-  <div id="view-rsvp" class="hidden">
-    <h2>Conferma Presenza</h2>
-    <form id="rsvpForm">
-      <div class="field">
-        <label>Il tuo Nome e Cognome (Referente dell'invito)</label>
-        <input type="text" id="gruppo" required placeholder="Es. Mario Rossi">
-      </div>
+  <section class="band" data-section-theme="cerimonia" id="sec-cerimonia">
+    <div class="card">
+      <h2>Cerimonia</h2>
+      <p id="cerimonia-info"></p>
+      <a id="cerimonia-mappa" target="_blank" rel="noopener">Apri su Maps</a>
+    </div>
+  </section>
 
-      <div class="field">
-        <label>Sarai presente?</label>
-        <select id="presenza" required onchange="gestisciPresenza()">
-          <option value="Sì">Sì, ci sarò!</option>
-          <option value="No">Purtroppo non potrò partecipare</option>
-        </select>
-      </div>
+  <section class="band" data-section-theme="ricevimento" id="sec-ricevimento">
+    <div class="card">
+      <h2>Ricevimento</h2>
+      <p id="ricevimento-info"></p>
+      <a id="ricevimento-mappa" target="_blank" rel="noopener">Apri su Maps</a>
+    </div>
+  </section>
 
-      <!-- SEZIONE PARTECIPANTI DINAMICI -->
-      <div id="sezione-partecipanti">
-        <label style="margin-top: 20px;">Dettagli dei partecipanti (includi te stesso e chi viene con te):</label>
-        <div id="lista-partecipanti"></div>
-        <button type="button" class="btn btn-secondary" onclick="aggiungiPartecipante()">+ Aggiungi partecipante</button>
-      </div>
+  <section class="band" data-section-theme="regalo" id="sec-regalo">
+    <div class="card">
+      <h2>Regalo &amp; Viaggio di Nozze</h2>
+      <p id="regalo-messaggio"></p>
+      <p><strong>IBAN:</strong> <span id="regalo-iban"></span></p>
+      <p><strong>Intestatario:</strong> <span id="regalo-intestatario"></span></p>
+    </div>
+  </section>
 
-      <div class="field" style="margin-top: 20px;">
-        <label>Note aggiuntive (opzionale)</label>
-        <textarea id="note" rows="3" placeholder="Es. Arriviamo in ritardo, abbiamo bisogno di un seggiolone..."></textarea>
-      </div>
+  <section class="band" data-section-theme="presentazione" id="sec-rsvp">
+    <div class="card">
+      <h2>RSVP</h2>
+      <!-- Qui puoi tenere il tuo form esistente collegato a CONFIG.SCRIPT_URL -->
+      <p>Modulo RSVP collegato al foglio Google.</p>
+    </div>
+  </section>
 
-      <button type="submit" class="btn" id="btnInvia">Invia Conferma</button>
-      <button type="button" class="btn btn-secondary" style="border-style: solid; margin-top: 10px;" onclick="tornaHome()">← Torna alla presentazione</button>
-    </form>
-    <div id="status" class="hidden"></div>
-  </div>
-</div>
-
-<script>
-  // === INCOLLA QUI IL TUO LINK /exec ===
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz4AXk7MMZYi8SVFBm1E91mqYM_q0LWOSHAZX31iyJ7zfbAjuDvST5534qI_AY9YURB/exec";
-
-  let contatore = 0;
-
-  function mostraRSVP() {
-    document.getElementById('view-home').classList.add('hidden');
-    document.getElementById('view-rsvp').classList.remove('hidden');
-    if (contatore === 0) aggiungiPartecipante();
-  }
-
-  function tornaHome() {
-    document.getElementById('view-rsvp').classList.add('hidden');
-    document.getElementById('view-home').classList.remove('hidden');
-  }
-
-  function gestisciPresenza() {
-    const val = document.getElementById('presenza').value;
-    document.getElementById('sezione-partecipanti').classList.toggle('hidden', val === 'No');
-  }
-
-  function aggiungiPartecipante() {
-    contatore++;
-    const container = document.getElementById('lista-partecipanti');
-    const div = document.createElement('div');
-    div.className = 'partecipante-box';
-    div.id = 'part-' + contatore;
-    div.innerHTML = `
-      ${contatore > 1 ? `<button type="button" class="btn-remove" onclick="rimuoviPartecipante(${contatore})">Rimuovi</button>` : ''}
-      <div class="field">
-        <label>Nome e Cognome</label>
-        <input type="text" class="p-nome" required placeholder="Nome e Cognome">
-      </div>
-      <div class="field">
-        <label>Scelta Menu</label>
-        <select class="p-menu">
-          <option value="Classico">Classico</option>
-          <option value="Vegetariano">Vegetariano</option>
-          <option value="Vegano">Vegano</option>
-          <option value="Bambino">Menu Bambino</option>
-        </select>
-      </div>
-      <div class="field" style="margin-bottom:0;">
-        <label>Intolleranze / Allergie</label>
-        <input type="text" class="p-intolleranze" placeholder="Nessuna (o specifica: celiachia, lattosio...)">
-      </div>
-    `;
-    container.appendChild(div);
-  }
-
-  function rimuoviPartecipante(id) {
-    const el = document.getElementById('part-' + id);
-    if (el) el.remove();
-  }
-
-  document.getElementById('rsvpForm').addEventListener('submit', function(e) {
-    e.preventDefault();
-    const btn = document.getElementById('btnInvia');
-    const status = document.getElementById('status');
-    btn.disabled = true;
-    btn.textContent = "Invio in corso...";
-    status.classList.add('hidden');
-
-    const presenza = document.getElementById('presenza').value;
-    const partecipanti = [];
-
-    if (presenza === 'Sì') {
-      document.querySelectorAll('.partecipante-box').forEach(box => {
-        partecipanti.push({
-          nome_cognome: box.querySelector('.p-nome').value,
-          tipo_menu: box.querySelector('.p-menu').value,
-          intolleranze: box.querySelector('.p-intolleranze').value || 'Nessuna'
-        });
-      });
-    }
-
-    const payload = {
-      gruppo: document.getElementById('gruppo').value,
-      presenza: presenza,
-      partecipanti: partecipanti,
-      note: document.getElementById('note').value
-    };
-
-    fetch(SCRIPT_URL, {
-      method: 'POST',
-      mode: 'no-cors', // Necessario per chiamare Apps Script dal browser senza blocchi CORS
-      headers: { 'Content-Type': 'text/plain' },
-      body: JSON.stringify(payload)
-    })
-    .then(() => {
-      status.textContent = "Grazie! La tua risposta è stata registrata correttamente.";
-      status.className = "success";
-      status.classList.remove('hidden');
-      document.getElementById('rsvpForm').reset();
-      document.getElementById('lista-partecipanti').innerHTML = '';
-      contatore = 0;
-      aggiungiPartecipante();
-      gestisciPresenza();
-    })
-    .catch(() => {
-      status.textContent = "Si è verificato un errore durante l'invio. Riprova.";
-      status.className = "error";
-      status.classList.remove('hidden');
-    })
-    .finally(() => {
-      btn.disabled = false;
-      btn.textContent = "Invia Conferma";
-    });
-  });
-</script>
-
+  <script src="config.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
