@@ -84,3 +84,91 @@ body[data-theme="regalo"] textarea {
   color: #f3efe6;
   border-color: #46504a;
 }
+
+.btn {
+  display: inline-block;
+  width: 100%;
+  padding: 12px 20px;
+  background-color: var(--accent);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  box-sizing: border-box;
+  margin-top: 12px;
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--accent);
+  border: 2px dashed var(--accent);
+}
+
+.btn-remove {
+  background: #c53030;
+  color: #ffffff;
+  border: none;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  float: right;
+}
+
+.field {
+  margin-bottom: 15px;
+}
+
+.field label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
+input[type="text"],
+select,
+textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  border-radius: 8px;
+  box-sizing: border-box;
+  font-size: 15px;
+  background: #ffffff;
+  color: #222222;
+}
+
+.partecipante-box {
+  background: rgba(0, 0, 0, 0.025);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#status {
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.success {
+  background: #e6f4ea;
+  color: #1e7e34;
+}
+
+.error {
+  background: #fce8e6;
+  color: #c5221f;
+}
