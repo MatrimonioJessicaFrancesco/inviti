@@ -13,7 +13,7 @@
       <h1 id="sposi-nomi"></h1>
       <p id="sposi-data"></p>
       <p id="sposi-intro"></p>
-      <a href="#sec-rsvp">Vai alla conferma presenza</a>
+      <a href="#sec-rsvp" class="btn">Conferma la tua presenza (RSVP)</a>
     </div>
   </section>
 
@@ -42,13 +42,39 @@
     </div>
   </section>
 
-  <section class="band" data-section-theme="presentazione" id="sec-rsvp">
-    <div class="card">
-      <h2>RSVP</h2>
-      <!-- Qui puoi tenere il tuo form esistente collegato a CONFIG.SCRIPT_URL -->
-      <p>Modulo RSVP collegato al foglio Google.</p>
-    </div>
-  </section>
+<section class="band" data-section-theme="presentazione" id="sec-rsvp">
+  <div class="card">
+    <h2>Conferma Presenza (RSVP)</h2>
+    <form id="rsvpForm">
+      <div class="field">
+        <label>Il tuo Nome e Cognome (Referente dell'invito)</label>
+        <input type="text" id="gruppo" required placeholder="Es. Mario Rossi">
+      </div>
+
+      <div class="field">
+        <label>Sarai presente?</label>
+        <select id="presenza" required onchange="gestisciPresenza()">
+          <option value="Sì">Sì, ci sarò!</option>
+          <option value="No">Purtroppo non potrò partecipare</option>
+        </select>
+      </div>
+
+      <div id="sezione-partecipanti">
+        <label style="margin-top: 20px;">Dettagli dei partecipanti (includi te stesso e chi viene con te):</label>
+        <div id="lista-partecipanti"></div>
+        <button type="button" class="btn btn-secondary" onclick="aggiungiPartecipante()">+ Aggiungi partecipante</button>
+      </div>
+
+      <div class="field" style="margin-top: 20px;">
+        <label>Note aggiuntive (opzionale)</label>
+        <textarea id="note" rows="3" placeholder="Es. Arriviamo in ritardo, abbiamo bisogno di un seggiolone..."></textarea>
+      </div>
+
+      <button type="submit" class="btn" id="btnInvia">Invia Conferma</button>
+    </form>
+    <div id="status" class="hidden"></div>
+  </div>
+</section>
 
   <script src="config.js"></script>
   <script src="app.js"></script>
