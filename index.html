@@ -3,34 +3,39 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Matrimonio — Invito</title>
+  <title>Jessica & Francesco — Invito</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body data-theme="presentazione">
 
   <header class="site-header">
-    <a href="#sec-cerimonia" class="nav-left">Dove e Quando</a>
+    <nav class="nav-left" aria-label="Menu">
+      <a href="#sec-cerimonia">Dove e Quando</a>
+      <a href="#sec-timeline">Programma</a>
+      <a href="#sec-alloggi">Alloggi</a>
+      <a href="#sec-regalo">Regalo</a>
+    </nav>
     <a href="#sec-presentazione" class="brand" id="nav-brand"></a>
-    <button type="button" class="nav-rsvp" onclick="apriRSVP()">RSVP</button>
+    <a href="#sec-rsvp" class="nav-rsvp">RSVP</a>
   </header>
 
   <main id="view-story">
-    <!-- Fascia 1: Apertura -->
+    <!-- 1. Titolo e apertura -->
     <section class="sq-band sq-peach" data-section-theme="presentazione" id="sec-presentazione">
       <div class="sq-inner center">
         <p class="date-kicker" id="sposi-data"></p>
         <h1 class="hero-title" id="sposi-nomi"></h1>
         <p class="subtitle">Ci sposiamo!</p>
-        <img src="assets/hero-fiori.png" alt="Composizione floreale" class="hero-flowers">
       </div>
     </section>
 
-    <!-- Fascia 3: Cerimonia e Ricevimento -->
+    <!-- 2. Cerimonia e Ricevimento -->
     <section class="sq-band sq-white" data-section-theme="cerimonia" id="sec-cerimonia">
       <div class="sq-inner">
+        <h2 class="section-heading center">Dove e Quando</h2>
         <p class="statement center" id="sposi-intro"></p>
         <div class="two-col">
           <div>
@@ -51,7 +56,24 @@
       </div>
     </section>
 
-    <!-- Fascia 4: Lista nozze e CTA -->
+    <!-- 3. Timeline / Programma -->
+    <section class="sq-band sq-peach" data-section-theme="timeline" id="sec-timeline">
+      <div class="sq-inner">
+        <h2 class="section-heading center">Programma della giornata</h2>
+        <div class="timeline-list" id="timeline-container"></div>
+      </div>
+    </section>
+
+    <!-- 4. Alloggi consigliati -->
+    <section class="sq-band sq-white" data-section-theme="alloggi" id="sec-alloggi">
+      <div class="sq-inner">
+        <h2 class="section-heading center">Alloggi consigliati</h2>
+        <p class="statement center" id="alloggi-intro"></p>
+        <div class="two-col" id="alloggi-container"></div>
+      </div>
+    </section>
+
+    <!-- 5. Lista nozze / Regalo -->
     <section class="sq-band sq-peach" data-section-theme="regalo" id="sec-regalo">
       <div class="sq-inner center">
         <h2 class="section-heading">Lista di nozze</h2>
@@ -59,21 +81,14 @@
         <p class="iban-line">
           <strong id="regalo-intestatario"></strong> · <code id="regalo-iban"></code>
         </p>
-        <p class="closing-line">Ci auguriamo di trascorrere questo giorno speciale insieme a te.</p>
-        <button type="button" class="btn-sq" onclick="apriRSVP()">RSVP</button>
+        <p class="closing-line"></p>
       </div>
     </section>
 
-    <footer class="sq-footer">
-      <span id="footer-brand"></span>
-    </footer>
-  </main>
-
-  <!-- Vista 2: RSVP dedicata -->
-  <div id="view-rsvp" class="hidden">
-    <section class="sq-band sq-peach" data-section-theme="presentazione">
+    <!-- 6. RSVP -->
+    <section class="sq-band sq-white" data-section-theme="rsvp" id="sec-rsvp">
       <div class="rsvp-card">
-        <h2 class="section-heading center">Conferma Presenza</h2>
+        <h2 class="section-heading center">Conferma Presenza (RSVP)</h2>
         <form id="rsvpForm">
           <div class="field">
             <label for="gruppo">Nome e Cognome (Referente dell'invito)</label>
@@ -100,14 +115,17 @@
           </div>
 
           <button type="submit" class="btn-sq" id="btnInvia">Invia Conferma</button>
-          <button type="button" class="btn-sq btn-outline" onclick="chiudiRSVP()">← Torna all'invito</button>
         </form>
         <div id="status" class="hidden"></div>
       </div>
     </section>
-  </div>
 
-  <script src="config.js"></script>
-  <script src="app.js"></script>
+    <footer class="sq-footer">
+      <span id="footer-brand"></span>
+    </footer>
+  </main>
+
+  <script src="config.js?v=4"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
