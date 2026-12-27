@@ -6,7 +6,9 @@
 
   const setText = (id, value) => {
     const el = document.getElementById(id);
-    if (el && value !== undefined) el.textContent = value;
+    if (el && value !== undefined && value !== null) {
+      el.textContent = value;
+    }
   };
 
   const setLink = (id, url) => {
@@ -18,170 +20,169 @@
     }
   };
 
-  // 1. Intestazione e Sposi
+  const escapeHtml = (str) =>
+    String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+
+  const escapeAttr = (str) => escapeHtml(str).replace(/'/g, "&#39;");
+
+  // Brand e footer (presenti sia in index.html che in rsvp.html)
   const brandTitle = CONFIG.sposi?.nomi || "Invito";
-  document.title = `${brandTitle} — Invito`;
   setText("nav-brand", brandTitle);
   setText("footer-brand", brandTitle);
-  setText("sposi-data", CONFIG.sposi?.data || "");
-  setText("sposi-nomi", brandTitle);
-  setText("sposi-intro", CONFIG.sposi?.intro || "");
 
-  const subtitleEl = document.querySelector("#sec-presentazione .subtitle");
-  if (subtitleEl && CONFIG.sposi?.sottotitolo) {
-    subtitleEl.textContent = CONFIG.sposi.sottotitolo;
-  }
+  // Se siamo su index.html
+  if (document.getElementById("view-story")) {
+    document.title = `${brandTitle} — Invito`;
+    setText("sposi-data", CONFIG.sposi?.data || "");
+    setText("sposi-nomi", brandTitle);
+    setText("sposi-sottotitolo", CONFIG.sposi?.sottotitolo || "Ci sposiamo!");
+    setText("sposi-intro", CONFIG.sposi?.intro || "");
+    setText("sposi-chiusura", CONFIG.sposi?.chiusura || "");
 
-  const closingEl = document.querySelector("#sec-regalo .closing-line");
-  if (closingEl && CONFIG.sposi?.chiusura) {
-    closingEl.textContent = CONFIG.sposi.chiusura;
-  }
-
-  // Immagine hero opzionale dentro la prima fascia
-  const secPresentazione = document.getElementById("sec-presentazione");
-  if (secPresentazione && CONFIG.sposi?.mostraImmagineHero && CONFIG.sposi?.immagineHero) {
-    let img = secPresentazione.querySelector(".hero-flowers");
-    if (!img) {
-      img = document.createElement("img");
-      img.className = "hero-flowers";
-      img.alt = `Composizione per ${brandTitle}`;
-      secPresentazione.appendChild(img);
+    const secPresentazione = document.getElementById("sec-presentazione");
+    if (secPresentazione && CONFIG.sposi?.mostraImmagineHero && CONFIG.sposi?.immagineHero) {
+      let img = secPresentazione.querySelector(".hero-flowers");
+      if (!img) {
+        img = document.createElement("img");
+        img.className = "hero-flowers";
+        img.alt = `Composizione per ${brandTitle}`;
+        secPresentazione.appendChild(img);
+      }
+      img.src = CONFIG.sposi.immagineHero;
     }
-    img.src = CONFIG.sposi.immagineHero;
-  }
 
-  // 2. Cerimonia e Ricevimento
-  setText("cerimonia-orario", CONFIG.cerimonia?.orario || "");
-  setText("cerimonia-luogo", CONFIG.cerimonia?.luogo || "");
-  setText("cerimonia-indirizzo", CONFIG.cerimonia?.indirizzo || "");
-  setLink("cerimonia-mappa", CONFIG.cerimonia?.maps || "#");
+    setText("cerimonia-orario", CONFIG.cerimonia?.orario || "");
+    setText("cerimonia-luogo", CONFIG.cerimonia?.luogo || "");
+    setText("cerimonia-indirizzo", CONFIG.cerimonia?.indirizzo || "");
+    setLink("cerimonia-mappa", CONFIG.cerimonia?.maps || "#");
 
-  setText("ricevimento-orario", CONFIG.ricevimento?.orario || "");
-  setText("ricevimento-luogo", CONFIG.ricevimento?.luogo || "");
-  setText("ricevimento-indirizzo", CONFIG.ricevimento?.indirizzo || "");
-  setLink("ricevimento-mappa", CONFIG.ricevimento?.maps || "#");
+    setText("ricevimento-orario", CONFIG.ricevimento?.orario || "");
+    setText("ricevimento-luogo", CONFIG.ricevimento?.luogo || "");
+    setText("ricevimento-indirizzo", CONFIG.ricevimento?.indirizzo || "");
+    setLink("ricevimento-mappa", CONFIG.ricevimento?.maps || "#");
 
-  // 3. Timeline
-  const timelineContainer = document.getElementById("timeline-container");
-  if (timelineContainer && Array.isArray(CONFIG.timeline)) {
-    timelineContainer.innerHTML = CONFIG.timeline
-      .map(
-        (item) => `
-          <div class="timeline-item">
-            <span class="timeline-time">${escapeHtml(item.orario || "")}</span>
-            <div class="timeline-content">
-              <h3>${escapeHtml(item.titolo || "")}</h3>
-              <p>${escapeHtml(item.descrizione || "")}</p>
+    const timelineContainer = document.getElementById("timeline-container");
+    if (timelineContainer && Array.isArray(CONFIG.timeline)) {
+      timelineContainer.innerHTML = CONFIG.timeline
+        .map(
+          (item) => `
+            <div class="timeline-item">
+              <span class="timeline-time">${escapeHtml(item.orario || "")}</span>
+              <div class="timeline-content">
+                <h3>${escapeHtml(item.titolo || "")}</h3>
+                <p>${escapeHtml(item.descrizione || "")}</p>
+              </div>
             </div>
-          </div>
-        `
-      )
-      .join("");
+          `
+        )
+        .join("");
+    }
+
+    setText("alloggi-intro", CONFIG.alloggi?.intro || "");
+    const alloggiContainer = document.getElementById("alloggi-container");
+    if (alloggiContainer && Array.isArray(CONFIG.alloggi?.strutture)) {
+      alloggiContainer.innerHTML = CONFIG.alloggi.strutture
+        .map(
+          (s) => `
+            <div class="alloggio-card">
+              <h3>${escapeHtml(s.nome || "")}</h3>
+              <p class="detail-address">${escapeHtml(s.indirizzo || "")}</p>
+              <p>${escapeHtml(s.note || "")}</p>
+              ${
+                s.link
+                  ? `<a href="${escapeAttr(s.link)}" class="text-link" target="_blank" rel="noopener">${escapeHtml(s.testoLink || "Visita il sito →")}</a>`
+                  : ""
+              }
+            </div>
+          `
+        )
+        .join("");
+    }
+
+    setText("regalo-titolo", CONFIG.regalo?.titolo || "Lista di nozze");
+    setText("regalo-messaggio", CONFIG.regalo?.messaggio || "");
+    setText("regalo-intestatario", CONFIG.regalo?.intestatario || "");
+    setText("regalo-iban", CONFIG.regalo?.iban || "");
+
+    setText("rsvp-titolo-home", CONFIG.rsvp?.titolo || "Conferma Presenza");
+    setText(
+      "rsvp-descrizione-home",
+      CONFIG.rsvp?.descrizioneHome || "Apri la pagina dedicata per confermare la presenza."
+    );
+    setText("rsvp-cta-home", CONFIG.rsvp?.testoBottoneHome || "Vai alla pagina RSVP →");
   }
 
-  // 4. Alloggi
-  const alloggiIntro = document.getElementById("alloggi-intro");
-  if (alloggiIntro && CONFIG.alloggi?.intro) {
-    alloggiIntro.textContent = CONFIG.alloggi.intro;
-  }
-
-  const alloggiContainer = document.getElementById("alloggi-container");
-  if (alloggiContainer && Array.isArray(CONFIG.alloggi?.strutture)) {
-    alloggiContainer.innerHTML = CONFIG.alloggi.strutture
-      .map(
-        (s) => `
-          <div class="alloggio-card">
-            <h3>${escapeHtml(s.nome || "")}</h3>
-            <p class="detail-address">${escapeHtml(s.indirizzo || "")}</p>
-            <p>${escapeHtml(s.note || "")}</p>
-            ${
-              s.link
-                ? `<a href="${escapeAttr(s.link)}" class="text-link" target="_blank" rel="noopener">${escapeHtml(s.testoLink || "Visita il sito →")}</a>`
-                : ""
-            }
-          </div>
-        `
-      )
-      .join("");
-  }
-
-  // 5. Regalo
-  const regaloHeading = document.querySelector("#sec-regalo .section-heading");
-  if (regaloHeading && CONFIG.regalo?.titolo) {
-    regaloHeading.textContent = CONFIG.regalo.titolo;
-  }
-  setText("regalo-messaggio", CONFIG.regalo?.messaggio || "");
-  setText("regalo-intestatario", CONFIG.regalo?.intestatario || "");
-  setText("regalo-iban", CONFIG.regalo?.iban || "");
-
-  // 6. RSVP
-  const rsvpHeading = document.querySelector("#sec-rsvp .section-heading");
-  if (rsvpHeading && CONFIG.rsvp?.titolo) {
-    rsvpHeading.textContent = CONFIG.rsvp.titolo;
-  }
-
-  const menuOpzioni = Array.isArray(CONFIG.rsvp?.menuOpzioni) && CONFIG.rsvp.menuOpzioni.length
-    ? CONFIG.rsvp.menuOpzioni
-    : ["Carne", "Pesce", "Vegetariano"];
-
-  let contatorePartecipanti = 0;
-
-  window.aggiungiPartecipante = function () {
-    contatorePartecipanti += 1;
-    const lista = document.getElementById("lista-partecipanti");
-    if (!lista) return;
-
-    const box = document.createElement("div");
-    box.className = "partecipante-box";
-    box.dataset.id = String(contatorePartecipanti);
-
-    const optionsHtml = menuOpzioni
-      .map((opt) => `<option value="${escapeAttr(opt)}">${escapeHtml(opt)}</option>`)
-      .join("");
-
-    box.innerHTML = `
-      ${contatorePartecipanti > 1 ? `<button type="button" class="btn-remove" onclick="rimuoviPartecipante(this)">Rimuovi</button>` : ""}
-      <div class="field">
-        <label>Nome partecipante ${contatorePartecipanti}</label>
-        <input type="text" class="p-nome" required placeholder="Es. Giulia Bianchi">
-      </div>
-      <div class="field">
-        <label>Preferenza menu</label>
-        <select class="p-menu">${optionsHtml}</select>
-      </div>
-      <div class="field" style="margin-bottom:0;">
-        <label>Allergie o intolleranze</label>
-        <input type="text" class="p-allergie" placeholder="Opzionale">
-      </div>
-    `;
-    lista.appendChild(box);
-  };
-
-  window.rimuoviPartecipante = function (btn) {
-    const box = btn.closest(".partecipante-box");
-    if (box) box.remove();
-  };
-
-  window.gestisciPresenza = function () {
-    const presenza = document.getElementById("presenza")?.value;
-    const sezione = document.getElementById("sezione-partecipanti");
-    if (!sezione) return;
-    const isPresente = presenza === "Sì";
-    sezione.classList.toggle("hidden", !isPresente);
-    sezione.querySelectorAll(".p-nome").forEach((input) => {
-      input.required = isPresente;
-    });
-  };
-
+  // Se siamo su rsvp.html
   const form = document.getElementById("rsvpForm");
   if (form) {
+    const titoloRsvp = CONFIG.rsvp?.titolo || "Conferma Presenza";
+    document.title = `${titoloRsvp} — ${brandTitle}`;
+    setText("rsvp-titolo", titoloRsvp);
+
+    const menuOpzioni =
+      Array.isArray(CONFIG.rsvp?.menuOpzioni) && CONFIG.rsvp.menuOpzioni.length
+        ? CONFIG.rsvp.menuOpzioni
+        : ["Carne", "Pesce", "Vegetariano"];
+
+    let contatorePartecipanti = 0;
+
+    window.aggiungiPartecipante = function () {
+      contatorePartecipanti += 1;
+      const lista = document.getElementById("lista-partecipanti");
+      if (!lista) return;
+
+      const box = document.createElement("div");
+      box.className = "partecipante-box";
+      box.dataset.id = String(contatorePartecipanti);
+
+      const optionsHtml = menuOpzioni
+        .map((opt) => `<option value="${escapeAttr(opt)}">${escapeHtml(opt)}</option>`)
+        .join("");
+
+      box.innerHTML = `
+        ${contatorePartecipanti > 1 ? `<button type="button" class="btn-remove" onclick="rimuoviPartecipante(this)">Rimuovi</button>` : ""}
+        <div class="field">
+          <label>Nome partecipante ${contatorePartecipanti}</label>
+          <input type="text" class="p-nome" required placeholder="Es. Giulia Bianchi">
+        </div>
+        <div class="field">
+          <label>Preferenza menu</label>
+          <select class="p-menu">${optionsHtml}</select>
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label>Allergie o intolleranze</label>
+          <input type="text" class="p-allergie" placeholder="Opzionale">
+        </div>
+      `;
+      lista.appendChild(box);
+    };
+
+    window.rimuoviPartecipante = function (btn) {
+      const box = btn.closest(".partecipante-box");
+      if (box) box.remove();
+    };
+
+    window.gestisciPresenza = function () {
+      const presenza = document.getElementById("presenza")?.value;
+      const sezione = document.getElementById("sezione-partecipanti");
+      if (!sezione) return;
+      const isPresente = presenza === "Sì";
+      sezione.classList.toggle("hidden", !isPresente);
+      sezione.querySelectorAll(".p-nome").forEach((input) => {
+        input.required = isPresente;
+      });
+    };
+
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const statusEl = document.getElementById("status");
       const btn = document.getElementById("btnInvia");
-
       const presenza = document.getElementById("presenza").value;
       const partecipanti = [];
+
       if (presenza === "Sì") {
         document.querySelectorAll("#lista-partecipanti .partecipante-box").forEach((box) => {
           partecipanti.push({
@@ -225,14 +226,17 @@
         btn.disabled = false;
       }
     });
-  }
 
-  function mostraStato(tipo, messaggio) {
-    const statusEl = document.getElementById("status");
-    if (!statusEl) return;
-    statusEl.className = tipo;
-    statusEl.textContent = messaggio;
-    statusEl.classList.remove("hidden");
+    function mostraStato(tipo, messaggio) {
+      const statusEl = document.getElementById("status");
+      if (!statusEl) return;
+      statusEl.className = tipo;
+      statusEl.textContent = messaggio;
+      statusEl.classList.remove("hidden");
+    }
+
+    window.aggiungiPartecipante();
+    window.gestisciPresenza();
   }
 
   // Parallasse leggera su .hero-flowers se presente
@@ -253,20 +257,4 @@
     },
     { passive: true }
   );
-
-  // Inizializza primo partecipante
-  window.aggiungiPartecipante();
-  window.gestisciPresenza();
-
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, "&")
-      .replace(/</g, "<")
-      .replace(/>/g, ">")
-      .replace(/"/g, """);
-  }
-
-  function escapeAttr(str) {
-    return escapeHtml(str).replace(/'/g, "'");
-  }
 })();
