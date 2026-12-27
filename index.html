@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jessica & Francesco — Invito</title>
+  <title>Jessica &amp; Francesco — Invito</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body data-theme="presentazione">
 
@@ -19,7 +19,7 @@
       <a href="#sec-regalo">Regalo</a>
     </nav>
     <a href="#sec-presentazione" class="brand" id="nav-brand"></a>
-    <a href="#sec-rsvp" class="nav-rsvp">RSVP</a>
+    <a href="rsvp.html" class="nav-rsvp">RSVP</a>
   </header>
 
   <main id="view-story">
@@ -28,7 +28,7 @@
       <div class="sq-inner center">
         <p class="date-kicker" id="sposi-data"></p>
         <h1 class="hero-title" id="sposi-nomi"></h1>
-        <p class="subtitle">Ci sposiamo!</p>
+        <p class="subtitle" id="sposi-sottotitolo"></p>
       </div>
     </section>
 
@@ -76,47 +76,21 @@
     <!-- 5. Lista nozze / Regalo -->
     <section class="sq-band sq-peach" data-section-theme="regalo" id="sec-regalo">
       <div class="sq-inner center">
-        <h2 class="section-heading">Lista di nozze</h2>
+        <h2 class="section-heading" id="regalo-titolo"></h2>
         <p class="statement" id="regalo-messaggio"></p>
         <p class="iban-line">
           <strong id="regalo-intestatario"></strong> · <code id="regalo-iban"></code>
         </p>
-        <p class="closing-line"></p>
+        <p class="closing-line" id="sposi-chiusura"></p>
       </div>
     </section>
 
-    <!-- 6. RSVP -->
+    <!-- 6. Sezione invito RSVP -> apre rsvp.html -->
     <section class="sq-band sq-white" data-section-theme="rsvp" id="sec-rsvp">
-      <div class="rsvp-card">
-        <h2 class="section-heading center">Conferma Presenza (RSVP)</h2>
-        <form id="rsvpForm">
-          <div class="field">
-            <label for="gruppo">Nome e Cognome (Referente dell'invito)</label>
-            <input type="text" id="gruppo" required placeholder="Es. Mario Rossi">
-          </div>
-
-          <div class="field">
-            <label for="presenza">Sarai presente?</label>
-            <select id="presenza" required onchange="gestisciPresenza()">
-              <option value="Sì">Sì, ci sarò!</option>
-              <option value="No">Purtroppo non potrò partecipare</option>
-            </select>
-          </div>
-
-          <div id="sezione-partecipanti">
-            <label class="section-label">Dettagli dei partecipanti</label>
-            <div id="lista-partecipanti"></div>
-            <button type="button" class="btn-sq btn-outline" onclick="aggiungiPartecipante()">+ Aggiungi partecipante</button>
-          </div>
-
-          <div class="field" style="margin-top: 20px;">
-            <label for="note">Note aggiuntive (opzionale)</label>
-            <textarea id="note" rows="3" placeholder="Es. Arriviamo in ritardo, abbiamo bisogno di un seggiolone..."></textarea>
-          </div>
-
-          <button type="submit" class="btn-sq" id="btnInvia">Invia Conferma</button>
-        </form>
-        <div id="status" class="hidden"></div>
+      <div class="sq-inner center">
+        <h2 class="section-heading" id="rsvp-titolo-home"></h2>
+        <p class="statement" id="rsvp-descrizione-home"></p>
+        <a href="rsvp.html" class="btn-sq" id="rsvp-cta-home"></a>
       </div>
     </section>
 
@@ -125,7 +99,7 @@
     </footer>
   </main>
 
-  <script src="config.js?v=4"></script>
-  <script src="app.js?v=4"></script>
+  <script src="config.js?v=5"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>
