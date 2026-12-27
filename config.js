@@ -8,7 +8,7 @@ const CONFIG = {
     intro: "Siamo felici di condividere con voi il giorno in cui diremo sì.",
     chiusura: "La vostra presenza è il regalo più bello, ma se desiderate contribuire al nostro futuro insieme...",
     immagineHero: "assets/hero-fiori.png",
-    mostraImmagineHero: false
+    mostraImmagineHero: true
   },
 
   cerimonia: {
