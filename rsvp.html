@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RSVP — Jessica &amp; Francesco</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=5">
+</head>
+<body data-theme="rsvp">
+
+  <header class="site-header">
+    <nav class="nav-left" aria-label="Menu">
+      <a href="index.html#sec-cerimonia">Dove e Quando</a>
+      <a href="index.html#sec-timeline">Programma</a>
+      <a href="index.html#sec-alloggi">Alloggi</a>
+      <a href="index.html#sec-regalo">Regalo</a>
+    </nav>
+    <a href="index.html" class="brand" id="nav-brand"></a>
+    <a href="index.html" class="nav-rsvp">Invito</a>
+  </header>
+
+  <main>
+    <section class="sq-band sq-peach" data-section-theme="rsvp">
+      <div class="rsvp-card">
+        <h1 class="section-heading center" id="rsvp-titolo">Conferma Presenza</h1>
+        <form id="rsvpForm">
+          <div class="field">
+            <label for="gruppo">Nome e Cognome (Referente dell'invito)</label>
+            <input type="text" id="gruppo" required placeholder="Es. Mario Rossi">
+          </div>
+
+          <div class="field">
+            <label for="presenza">Sarai presente?</label>
+            <select id="presenza" required onchange="gestisciPresenza()">
+              <option value="Sì">Sì, ci sarò!</option>
+              <option value="No">Purtroppo non potrò partecipare</option>
+            </select>
+          </div>
+
+          <div id="sezione-partecipanti">
+            <label class="section-label">Dettagli dei partecipanti</label>
+            <div id="lista-partecipanti"></div>
+            <button type="button" class="btn-sq btn-outline" onclick="aggiungiPartecipante()">+ Aggiungi partecipante</button>
+          </div>
+
+          <div class="field" style="margin-top: 20px;">
+            <label for="note">Note aggiuntive (opzionale)</label>
+            <textarea id="note" rows="3" placeholder="Es. Arriviamo in ritardo, abbiamo bisogno di un seggiolone..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-sq" id="btnInvia">Invia Conferma</button>
+          <a href="index.html" class="btn-sq btn-outline" style="text-align:center;text-decoration:none;">← Torna all'invito</a>
+        </form>
+        <div id="status" class="hidden"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sq-footer">
+    <span id="footer-brand"></span>
+  </footer>
+
+  <script src="config.js?v=5"></script>
+  <script src="app.js?v=5"></script>
+</body>
+</html>
