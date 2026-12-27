@@ -8,7 +8,7 @@ const CONFIG = {
     orario: "16:00",
     luogo: "Chiesa di San Lorenzo",
     indirizzo: "Piazza San Lorenzo, 1 — 00100 Roma",
-    maps: "https://maps.google.com/?q=Chiesa+di+San+Lorenzo+Roma"
+    maps: "https://maps.app.goo.gl/ix8HWnjpTLCkB2fRA"
   },
 
   ricevimento: {
