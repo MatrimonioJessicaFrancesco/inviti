@@ -1,10 +1,12 @@
 :root {
-  --peach: #fbe4d8;
-  --white: #ffffff;
-  --coral-footer: #f1a28f;
-  --accent: #e56b58;
-  --ink: #df6b59;
-  --body-ink: #4a3f3b;
+  --peach: #ece4e0;        /* Natural 250G Rosa Cenere */
+  --white: #f6f7f4;        /* Pioggia 130G Bianco */
+  --coral-footer: #667782; /* Ruvida 250G Carta da Zucchero */
+  --accent: #6f7261;       /* Ruvida 250G Verde Oliva */
+  --ink: #5d6352;          /* Verde oliva più profondo per titoli */
+  --link-blue: #6e8fa8;    /* Pelle Marcata 270G New Blue */
+  --sage-soft: #cfd5be;    /* Natural 250G Verde Soft */
+  --body-ink: #3c403a;     /* Testo corpo ad alta leggibilità */
   --parallax-y: 0px;
 }
 
@@ -35,7 +37,7 @@ body {
   align-items: center;
   padding: 18px 28px;
   background: var(--peach);
-  border-bottom: 1px solid rgba(229, 107, 88, 0.14);
+  border-bottom: 1px solid rgba(111, 114, 97, 0.22);
 }
 
 .nav-left {
@@ -65,6 +67,11 @@ body {
   cursor: pointer;
 }
 
+.nav-rsvp:hover {
+  background: var(--accent);
+  color: var(--white);
+}
+
 /* Fasce cromatiche */
 .sq-band {
   padding: 84px 24px;
@@ -78,7 +85,7 @@ body {
   background: var(--white);
 }
 
-/* Immagine integrata nella prima fascia pesca */
+/* Immagine integrata nella prima fascia */
 #sec-presentazione.sq-band {
   padding-bottom: 0;
 }
@@ -86,6 +93,8 @@ body {
 .hero-flowers {
   display: block;
   width: min(920px, 100%);
+  max-height: 460px;
+  object-fit: contain;
   margin: 28px auto 0;
   transform: translate3d(0, var(--parallax-y), 0);
   will-change: transform;
@@ -135,7 +144,7 @@ body {
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 40px;
   padding-top: 28px;
-  border-top: 1px solid rgba(229, 107, 88, 0.25);
+  border-top: 1px solid rgba(111, 114, 97, 0.28);
 }
 
 .two-col h3,
@@ -151,7 +160,7 @@ body {
 .detail-time {
   margin: 0 0 4px;
   font-weight: 500;
-  color: var(--accent);
+  color: var(--link-blue);
   letter-spacing: 0.06em;
 }
 
@@ -170,7 +179,7 @@ body {
 .text-link {
   display: inline-block;
   margin-top: 12px;
-  color: var(--accent);
+  color: var(--link-blue);
   text-decoration: none;
   border-bottom: 1px solid currentColor;
   padding-bottom: 2px;
@@ -195,7 +204,7 @@ body {
   min-width: 190px;
   padding: 15px 28px;
   background: var(--accent);
-  color: #fff;
+  color: var(--white);
   border: 1px solid var(--accent);
   font-size: 0.9rem;
   letter-spacing: 0.1em;
@@ -211,7 +220,7 @@ body {
 
 .sq-footer {
   background: var(--coral-footer);
-  color: #fff;
+  color: var(--white);
   text-align: center;
   padding: 44px 20px;
   font-family: "Cormorant Garamond", Georgia, serif;
@@ -222,9 +231,9 @@ body {
 .rsvp-card {
   max-width: 640px;
   margin: 0 auto;
-  background: #fff;
+  background: var(--white);
   padding: clamp(24px, 5vw, 44px);
-  border: 1px solid rgba(229, 107, 88, 0.25);
+  border: 1px solid rgba(111, 114, 97, 0.28);
 }
 
 .field {
@@ -244,21 +253,21 @@ select,
 textarea {
   width: 100%;
   padding: 11px 13px;
-  border: 1px solid rgba(74, 63, 59, 0.28);
-  background: #fff;
+  border: 1px solid rgba(60, 64, 58, 0.28);
+  background: var(--white);
   font-family: inherit;
 }
 
 .partecipante-box {
-  border: 1px solid rgba(229, 107, 88, 0.25);
-  background: #fffaf7;
+  border: 1px solid var(--sage-soft);
+  background: var(--peach);
   padding: 16px;
   margin-bottom: 14px;
 }
 
 .btn-remove {
   float: right;
-  background: #b83227;
+  background: #8f4640;
   color: #fff;
   border: none;
   padding: 4px 10px;
@@ -277,13 +286,13 @@ textarea {
 }
 
 .success {
-  background: #e6f4ea;
-  color: #1e7e34;
+  background: #e4ebe2;
+  color: #365238;
 }
 
 .error {
-  background: #fce8e6;
-  color: #c5221f;
+  background: #f3e4e2;
+  color: #8f3a34;
 }
 
 @media (prefers-reduced-motion: reduce) {
