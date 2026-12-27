@@ -78,6 +78,19 @@ body {
   background: var(--white);
 }
 
+/* Immagine integrata nella prima fascia pesca */
+#sec-presentazione.sq-band {
+  padding-bottom: 0;
+}
+
+.hero-flowers {
+  display: block;
+  width: min(920px, 100%);
+  margin: 28px auto 0;
+  transform: translate3d(0, var(--parallax-y), 0);
+  will-change: transform;
+}
+
 .sq-inner {
   max-width: 980px;
   margin: 0 auto;
@@ -106,24 +119,6 @@ body {
   color: var(--ink);
   margin-top: 14px;
   font-size: 1rem;
-}
-
-/* Fascia immagine con parallasse controllata da --parallax-y */
-.photo-band {
-  position: relative;
-  height: min(62vh, 520px);
-  overflow: hidden;
-  background: #efe6df;
-}
-
-.parallax-bg {
-  position: absolute;
-  inset: -18% 0;
-  background-image: url("assets/hero-fiori.png");
-  background-size: cover;
-  background-position: center;
-  transform: translate3d(0, var(--parallax-y), 0);
-  will-change: transform;
 }
 
 .statement {
@@ -295,7 +290,7 @@ textarea {
   html {
     scroll-behavior: auto;
   }
-  .parallax-bg {
+  .hero-flowers {
     transform: none;
   }
 }
