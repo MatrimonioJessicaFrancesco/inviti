@@ -1,5 +1,5 @@
 const CONFIG = {
-  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbz4AXk7MMZYi8SVFBm1E91mqYM_q0LWOSHAZX31iyJ7zfbAjuDvST5534qI_AY9YURB/exec",
+  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbzwWlV_T9m8TdFSTcMQ0ObdvQa6hBLrLyMqCwPekPpL6g98Dn0R2TL9T7fZadOTiBsy/exec",
 
   sposi: {
     nomi: "Jessica & Francesco",
