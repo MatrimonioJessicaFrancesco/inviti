@@ -1,9 +1,13 @@
 (function () {
-  if (typeof CONFIG === "undefined") return console.error("CONFIG mancante.");
+  if (typeof CONFIG === "undefined") {
+    console.error("CONFIG mancante.");
+    return;
+  }
 
   const $ = (id) => document.getElementById(id);
   const text = (id, v) => {
-    if ($(id) && v != null) $(id).textContent = v;
+    const el = $(id);
+    if (el && v != null) el.textContent = v;
   };
   const esc = (s) =>
     String(s ?? "").replace(/[&<>"']/g, (m) => ({
